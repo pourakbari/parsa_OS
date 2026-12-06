@@ -1,0 +1,47 @@
+name: Build PARSA OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "auto/**"
+      - "config/**"
+      - "scripts/**"
+      - ".github/workflows/build-iso.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes live-build debootstrap xorriso squashfs-tools
+
+      - name: Build live ISO
+        run: sudo lb config && sudo lb build
+
+      - name: Generate checksums
+        if: always()
+        run: |
+          for f in *.iso; do
+            [ -f "$f" ] && sha256sum "$f" > SHA256SUMS
+          done
+
+      - name: Upload ISO artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parsa-os-alpha-iso
+          path: |
+            *.iso
+            SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
