@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+DEBIAN_CODENAME="${PARSA_DEBIAN_CODENAME:-trixie}"
+
+lb config noauto \
+    --mode debian \
+    --distribution "${DEBIAN_CODENAME}" \
+    --architectures amd64 \
+    --binary-images iso-hybrid \
+    --archive-areas "main contrib non-free-firmware" \
+    --bootappend-live "boot=live components username=parsa locales=en_US.UTF-8,fa_IR.UTF-8 keyboard-layouts=us,ir" \
+    --iso-application "PARSA OS" \
+    --iso-publisher "PARSA OS Project" \
+    --iso-volume "PARSA_OS"
