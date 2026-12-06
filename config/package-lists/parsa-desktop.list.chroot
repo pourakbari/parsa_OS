@@ -1,0 +1,11 @@
+xfce4
+xfce4-terminal
+thunar
+lightdm
+lightdm-gtk-greeter
+network-manager-gnome
+firefox-esr
+fonts-noto-core
+fonts-noto-extra
+fonts-noto-ui-core
+fonts-dejavu-core
