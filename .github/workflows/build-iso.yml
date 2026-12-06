@@ -31,9 +31,11 @@ jobs:
       - name: Generate checksums
         if: always()
         run: |
-          for f in *.iso; do
-            [ -f "$f" ] && sha256sum "$f" > SHA256SUMS
-          done
+          if compgen -G "*.iso" > /dev/null; then
+            sha256sum *.iso > SHA256SUMS
+          else
+            echo "No ISO was produced; skipping checksums."
+          fi
 
       - name: Upload ISO artifact
         if: success()
