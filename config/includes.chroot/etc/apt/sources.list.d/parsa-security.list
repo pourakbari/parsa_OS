@@ -1,0 +1,2 @@
+# PARSA OS security updates for Debian 13 (trixie)
+deb https://security.debian.org/debian-security trixie-security main contrib non-free-firmware
