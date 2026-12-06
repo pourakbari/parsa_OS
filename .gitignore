@@ -1,0 +1,10 @@
+*.iso
+*.img
+*.log
+.chroot/
+.binary/
+.build/
+.cache/
+.tmp/
+config/chroot
+config/binary
