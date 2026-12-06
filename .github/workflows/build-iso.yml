@@ -25,6 +25,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes live-build debootstrap xorriso squashfs-tools
 
+      - name: Patch live-build index lookup for Debian 13
+        run: |
+          sudo sed -i 's|/dists/${LB_PARENT_DISTRIBUTION}/Contents-|/dists/${LB_PARENT_DISTRIBUTION}/main/Contents-|' /usr/lib/live/build/lb_chroot_linux-image
+          grep -F '/main/Contents-' /usr/lib/live/build/lb_chroot_linux-image
+
       - name: Build live ISO
         run: sudo sh scripts/build-iso.sh
 
